@@ -14,13 +14,16 @@ import { supabase } from "@/lib/supabase/client";
 
 const tagline = "Automated test reports for non-automatic weighing instruments, evaluated as per OIML R\u00a076.";
 
-const schema = z.object({ email: z.string().email("Enter your official email"), password: z.string().min(1, "Enter your password") });
+const email = z.string().email("Enter your official email");
+const signIn = z.object({ name: z.string().optional(), email, password: z.string().min(1, "Enter your password") });
+const signUp = z.object({ name: z.string().trim().min(2, "Enter your full name"), email, password: z.string().min(8, "Use at least 8 characters") });
 
 export default function Login() {
   const router = useRouter();
   const [run, setRun] = useState(0);
   const weighAgain = () => setRun((n) => n + 1);
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
+  const [joining, setJoining] = useState(false);
+  const { register, handleSubmit, clearErrors, formState: { errors, isSubmitting } } = useForm<z.infer<typeof signIn>>({ resolver: zodResolver(joining ? signUp : signIn) });
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("error") === "no-profile")
@@ -28,8 +31,16 @@ export default function Login() {
   }, []);
 
   const submit = handleSubmit(async (values) => {
-    const { error } = await supabase().auth.signInWithPassword(values);
-    if (error) return void toast.error("Sign in failed. Check the email and password.");
+    const { email, password, name } = values;
+    if (joining) {
+      // The database gives every new account the Viewer role with no access until an administrator changes it.
+      const { data, error } = await supabase().auth.signUp({ email, password, options: { data: { full_name: name } } });
+      if (error) return void toast.error(error.message);
+      if (!data.session) return void toast.success("Check your email to confirm the account, then sign in.");
+    } else {
+      const { error } = await supabase().auth.signInWithPassword({ email, password });
+      if (error) return void toast.error("Sign in failed. Check the email and password.");
+    }
     router.replace("/dashboard");
     router.refresh();
   });
@@ -55,12 +66,18 @@ export default function Login() {
       </div>
       <div className="flex items-start justify-center p-6 lg:items-center">
         <div className="rise w-full max-w-sm">
-          <h2 className="mb-6 text-xl font-bold">Sign in</h2>
+          <h2 className="mb-6 text-xl font-bold">{joining ? "Create account" : "Sign in"}</h2>
           <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+            {joining && <Field label="Full name" error={errors.name?.message}><Input autoComplete="name" {...register("name")} /></Field>}
             <Field label="Email" error={errors.email?.message}><Input type="email" autoComplete="email" {...register("email")} /></Field>
-            <Field label="Password" error={errors.password?.message}><Input type="password" autoComplete="current-password" {...register("password")} /></Field>
-            <Button type="submit" size="lg" disabled={isSubmitting}>{isSubmitting ? "Signing in…" : "Sign in"}</Button>
-            <p className="text-xs text-muted-foreground">Accounts are issued by your laboratory administrator. Forgotten your password? Ask them to reset it.</p>
+            <Field label="Password" error={errors.password?.message}><Input type="password" autoComplete={joining ? "new-password" : "current-password"} {...register("password")} /></Field>
+            <Button type="submit" size="lg" disabled={isSubmitting}>{joining ? (isSubmitting ? "Creating account…" : "Create account") : isSubmitting ? "Signing in…" : "Sign in"}</Button>
+            <p className="text-xs text-muted-foreground">
+              {joining ? "An administrator must approve your account before you can see any records." : "Forgotten your password? Ask your laboratory administrator to reset it."}
+            </p>
+            <button type="button" className="text-sm underline underline-offset-4" onClick={() => { clearErrors(); setJoining(!joining); }}>
+              {joining ? "I already have an account" : "Create an account"}
+            </button>
           </form>
         </div>
       </div>

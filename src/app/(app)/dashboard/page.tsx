@@ -12,6 +12,14 @@ import { createClient, getProfile } from "@/lib/supabase/server";
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
   const me = await getProfile();
   if (me.role === "super_admin" && !me.lab_id) redirect("/setup");
+  if (me.role === "viewer" && !me.manufacturer_id) {
+    return (
+      <>
+        <PageHeader title="Waiting for approval" sub={`Welcome, ${me.full_name}`} />
+        <Panel><Empty title="Your account has no access yet">Ask the laboratory administrator to give you a role, then reload this page.</Empty></Panel>
+      </>
+    );
+  }
   const db = await createClient();
   const [rows, audit, { denied }] = await Promise.all([
     reportRows(db), db.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(8), searchParams,
