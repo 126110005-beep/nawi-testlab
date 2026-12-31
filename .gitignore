@@ -46,3 +46,6 @@ next-env.d.ts
 /.claude/
 /supabase/.temp/
 !.env.example
+
+# OIML R 76 copies: copyrighted, keep local only
+/docs/oiml/
