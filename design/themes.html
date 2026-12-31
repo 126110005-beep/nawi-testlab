@@ -1,0 +1,59 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAWI TestLab: three looks</title>
+<style>body{margin:0;padding:24px;background:#d9d9d9;font-family:system-ui,sans-serif;color:#111}section{max-width:900px;margin:0 auto 28px}h2{margin:0;font-size:18px}.note{margin:4px 0 10px;font-size:13px}
+.app{display:grid;grid-template-columns:170px 1fr;overflow:hidden;font-size:13px}nav{display:flex;flex-direction:column;gap:4px;padding:14px 10px}nav b{padding:0 8px 12px}nav span{padding:7px 8px}
+main{padding:18px;min-width:0}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}h3{margin:0;font-size:22px;letter-spacing:-.5px}button{border:0;padding:8px 14px;font:inherit}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.kpis div{padding:12px;display:flex;flex-direction:column;gap:4px}strong{font-size:28px;font-weight:600}
+.th{padding:9px 12px;font-weight:600}table{width:100%;border-collapse:collapse}td{padding:9px 12px}em{font-style:normal;font-weight:600;font-size:11px;padding:2px 8px}
+@media(max-width:600px){.app{grid-template-columns:1fr}nav{display:none}.kpis{grid-template-columns:1fr 1fr}}</style>
+<p style="max-width:900px;margin:0 auto 20px;font-size:13px">Preview with made-up sample rows. Layout is the same in all three; only the style changes.</p>
+<section style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+  <h2>A: Linear</h2><p class="note">Near-black, lavender accent, soft 10px corners. Calm, software-like.</p>
+  <div class="app" style="background:#010102;color:#f7f8f8;border-radius:10px;border:1px solid #23252a">
+    <nav style="background:#0f1011;color:#8a8f98;border-right:1px solid #23252a">
+      <b style="color:#f7f8f8">NAWI TestLab</b>
+      <span style="border-radius:10px;background:#18191a;color:#f7f8f8;">Dashboard</span><span style="border-radius:10px;">Reports</span><span style="border-radius:10px;">New report</span><span style="border-radius:10px;">Settings</span>
+    </nav>
+    <main>
+      <header><h3>Dashboard</h3><button style="background:#5e6ad2;color:#ffffff;border-radius:10px">New report</button></header>
+      <div class="kpis"><div style="background:#0f1011;border:1px solid #23252a;border-radius:10px"><small style="color:#8a8f98">Open</small><strong>3</strong></div><div style="background:#0f1011;border:1px solid #23252a;border-radius:10px"><small style="color:#8a8f98">Passed</small><strong>12</strong></div><div style="background:#0f1011;border:1px solid #23252a;border-radius:10px"><small style="color:#8a8f98">Failed</small><strong>2</strong></div><div style="background:#0f1011;border:1px solid #23252a;border-radius:10px"><small style="color:#8a8f98">Awaiting approval</small><strong>1</strong></div></div>
+      <div style="background:#0f1011;border:1px solid #23252a;border-radius:10px;overflow:hidden">
+        <div class="th" style="background:#141516;border-bottom:1px solid #23252a">Recent reports</div>
+        <table><tr style="border-top:1px solid #23252a"><td>TR-0004</td><td>Platform scale 30 kg</td><td style="color:#8a8f98">Approved</td><td><em style="border-radius:10px;background:#12301b;color:#4ccf6a">Pass</em></td></tr><tr style="border-top:1px solid #23252a"><td>TR-0003</td><td>Counting scale 6 kg</td><td style="color:#8a8f98">Submitted</td><td><em style="border-radius:10px;background:#12301b;color:#4ccf6a">Pass</em></td></tr><tr style="border-top:1px solid #23252a"><td>TR-0002</td><td>Crane scale 500 kg</td><td style="color:#8a8f98">Rejected</td><td><em style="border-radius:10px;background:#3a1618;color:#ff7b80">Fail</em></td></tr></table>
+      </div>
+    </main>
+  </div>
+</section>
+<section style="font-family:Geist,Inter,'Segoe UI',system-ui,sans-serif">
+  <h2>B: Vercel</h2><p class="note">Black on white, hairline borders, 6px corners. Very plain and sharp.</p>
+  <div class="app" style="background:#fafafa;color:#171717;border-radius:6px;border:1px solid #ebebeb">
+    <nav style="background:#ffffff;color:#4d4d4d;border-right:1px solid #ebebeb">
+      <b style="color:#171717">NAWI TestLab</b>
+      <span style="border-radius:6px;background:#f5f5f5;color:#171717;">Dashboard</span><span style="border-radius:6px;">Reports</span><span style="border-radius:6px;">New report</span><span style="border-radius:6px;">Settings</span>
+    </nav>
+    <main>
+      <header><h3>Dashboard</h3><button style="background:#171717;color:#ffffff;border-radius:6px">New report</button></header>
+      <div class="kpis"><div style="background:#ffffff;border:1px solid #ebebeb;border-radius:6px"><small style="color:#666666">Open</small><strong>3</strong></div><div style="background:#ffffff;border:1px solid #ebebeb;border-radius:6px"><small style="color:#666666">Passed</small><strong>12</strong></div><div style="background:#ffffff;border:1px solid #ebebeb;border-radius:6px"><small style="color:#666666">Failed</small><strong>2</strong></div><div style="background:#ffffff;border:1px solid #ebebeb;border-radius:6px"><small style="color:#666666">Awaiting approval</small><strong>1</strong></div></div>
+      <div style="background:#ffffff;border:1px solid #ebebeb;border-radius:6px;overflow:hidden">
+        <div class="th" style="background:#ffffff;border-bottom:1px solid #ebebeb">Recent reports</div>
+        <table><tr style="border-top:1px solid #ebebeb"><td>TR-0004</td><td>Platform scale 30 kg</td><td style="color:#666666">Approved</td><td><em style="border-radius:6px;background:#d3e5ff;color:#0761d1">Pass</em></td></tr><tr style="border-top:1px solid #ebebeb"><td>TR-0003</td><td>Counting scale 6 kg</td><td style="color:#666666">Submitted</td><td><em style="border-radius:6px;background:#d3e5ff;color:#0761d1">Pass</em></td></tr><tr style="border-top:1px solid #ebebeb"><td>TR-0002</td><td>Crane scale 500 kg</td><td style="color:#666666">Rejected</td><td><em style="border-radius:6px;background:#f7d4d6;color:#c50000">Fail</em></td></tr></table>
+      </div>
+    </main>
+  </div>
+</section>
+<section style="font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif">
+  <h2>C: IBM Carbon</h2><p class="note">White and grey, IBM blue, square corners. Reads as official and enterprise.</p>
+  <div class="app" style="background:#f4f4f4;color:#161616;border-radius:0px;border:1px solid #e0e0e0">
+    <nav style="background:#161616;color:#c6c6c6;border-right:1px solid #e0e0e0">
+      <b style="color:#fff">NAWI TestLab</b>
+      <span style="border-radius:0px;background:#262626;color:#fff;box-shadow:inset 3px 0 #0f62fe">Dashboard</span><span style="border-radius:0px;">Reports</span><span style="border-radius:0px;">New report</span><span style="border-radius:0px;">Settings</span>
+    </nav>
+    <main>
+      <header><h3>Dashboard</h3><button style="background:#0f62fe;color:#ffffff;border-radius:0px">New report</button></header>
+      <div class="kpis"><div style="background:#ffffff;border:1px solid #e0e0e0;border-radius:0px"><small style="color:#525252">Open</small><strong>3</strong></div><div style="background:#ffffff;border:1px solid #e0e0e0;border-radius:0px"><small style="color:#525252">Passed</small><strong>12</strong></div><div style="background:#ffffff;border:1px solid #e0e0e0;border-radius:0px"><small style="color:#525252">Failed</small><strong>2</strong></div><div style="background:#ffffff;border:1px solid #e0e0e0;border-radius:0px"><small style="color:#525252">Awaiting approval</small><strong>1</strong></div></div>
+      <div style="background:#ffffff;border:1px solid #e0e0e0;border-radius:0px;overflow:hidden">
+        <div class="th" style="background:#ffffff;border-bottom:1px solid #e0e0e0">Recent reports</div>
+        <table><tr style="border-top:1px solid #e0e0e0"><td>TR-0004</td><td>Platform scale 30 kg</td><td style="color:#525252">Approved</td><td><em style="border-radius:0px;background:#defbe6;color:#0e6027">Pass</em></td></tr><tr style="border-top:1px solid #e0e0e0"><td>TR-0003</td><td>Counting scale 6 kg</td><td style="color:#525252">Submitted</td><td><em style="border-radius:0px;background:#defbe6;color:#0e6027">Pass</em></td></tr><tr style="border-top:1px solid #e0e0e0"><td>TR-0002</td><td>Crane scale 500 kg</td><td style="color:#525252">Rejected</td><td><em style="border-radius:0px;background:#ffd7d9;color:#a2191f">Fail</em></td></tr></table>
+      </div>
+    </main>
+  </div>
+</section>

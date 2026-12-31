@@ -1,0 +1,6 @@
+/.claude
+/design
+/supabase
+/scripts
+.env*
+docs/oiml

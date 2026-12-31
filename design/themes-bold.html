@@ -1,0 +1,99 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NAWI TestLab: bolder looks</title><style>
+body{margin:0;padding:24px;background:#d9d9d9;font-family:system-ui,sans-serif;color:#111}section{max-width:900px;margin:0 auto 32px}h2{margin:0;font-size:18px}.note{margin:4px 0 10px;font-size:13px}
+.app{display:grid;grid-template-columns:160px 1fr;overflow:hidden;font-size:13px;border-radius:14px}nav{display:flex;flex-direction:column;gap:4px;padding:16px 10px}nav b{padding:0 10px 14px;font-size:14px}nav span{padding:8px 10px;border-radius:8px;cursor:pointer;transition:translate .2s,background .2s}nav span:hover{translate:3px 0}
+main{padding:14px;min-width:0;display:flex;flex-direction:column;gap:12px}.hero{display:flex;justify-content:space-between;align-items:center;padding:22px;border-radius:14px}h3{margin:0;font-size:28px;letter-spacing:-1px}.hero p{margin:4px 0 0}h4{margin:0 0 10px;font-size:12px}
+button{border:0;padding:10px 18px;font:inherit;font-weight:600;border-radius:99px;cursor:pointer;transition:scale .15s}button:active{scale:.96}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{padding:14px;border-radius:12px;transition:translate .2s,box-shadow .2s}.card:hover{translate:0 -3px}.kpis .card{display:flex;flex-direction:column;gap:4px;animation:up .5s calc(var(--i)*80ms) backwards cubic-bezier(.23,1,.32,1)}strong{font-size:32px;line-height:1}
+.charts{display:grid;grid-template-columns:2fr 1fr;gap:12px}.bars{display:flex;align-items:flex-end;gap:10px;height:110px}.bars i{flex:1;border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow .7s calc(var(--i)*90ms) backwards cubic-bezier(.23,1,.32,1)}
+svg{display:block;width:118px;margin:auto}circle{fill:none;stroke-width:5}.arc{stroke-dasharray:86 100;stroke-linecap:round;rotate:-90deg;transform-origin:center;animation:draw 1.1s .2s backwards ease-out}text{font-size:8px;font-weight:700;text-anchor:middle}
+table{width:100%;border-collapse:collapse}td{padding:9px 6px;border-top:1px solid}em{font-style:normal;font-weight:700;font-size:11px;padding:3px 10px;border-radius:99px}
+@keyframes up{from{opacity:0;translate:0 12px}}@keyframes grow{from{scale:1 0}}@keyframes draw{from{stroke-dasharray:0 100}}@keyframes drift{to{background-position:100% 50%,0 50%}}
+@media(max-width:600px){.app{grid-template-columns:1fr}nav{display:none}.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.d .app{background:#f6f9fc;color:#0d253d}.d nav{background:#fff;color:#64748d;border-right:1px solid #e3e8ee}.d nav b{color:#0d253d}.d nav .on{background:#eeecff;color:#533afd}
+.d .hero{color:#fff;background:linear-gradient(120deg,#533afd,#f96bee 35%,#ea2261 55%,#ffb37a 75%,#533afd);background-size:250% 100%;animation:shift 9s ease-in-out infinite alternate}@keyframes shift{to{background-position:100% 0}}
+.d button{background:#fff;color:#533afd}.d .card{background:#fff;box-shadow:0 6px 18px #00377014}.d .card:hover{box-shadow:0 14px 30px #00377026}.d small{color:#64748d}.d .bars i{background:linear-gradient(#665efd,#b9b9f9)}.d .track{stroke:#e3e8ee}.d .arc{stroke:#533afd}.d text{fill:#0d253d}.d td{border-color:#e3e8ee}.d .p{background:#eeecff;color:#4434d4}.d .x{background:#fde4ec;color:#c4144c}
+
+.e .app{background:#1f1633;color:#fff}.e nav{background:#150f23;color:#bdb8c0}.e nav b{color:#c2ef4e}.e nav .on{background:#422082;color:#fff}
+.e .hero{background:radial-gradient(circle at 85% 0,#fa7faa55,transparent 55%),radial-gradient(circle at 10% 120%,#6a5fc1,transparent 60%),#150f23;border:1px solid #362d59}.e button{background:#c2ef4e;color:#150f23}.e .card{background:#150f23;border:1px solid #362d59}.e .card:hover{box-shadow:0 0 22px #6a5fc188}.e small{color:#bdb8c0}.e .kpis .card:nth-child(2) strong{color:#c2ef4e}.e .kpis .card:nth-child(3) strong{color:#fa7faa}
+.e .bars i{background:linear-gradient(#fa7faa,#6a5fc1);box-shadow:0 0 12px #fa7faa66}.e .track{stroke:#362d59}.e .arc{stroke:#c2ef4e;filter:drop-shadow(0 0 2px #c2ef4e)}.e text{fill:#fff}.e td{border-color:#362d59}.e .p{background:#c2ef4e;color:#150f23}.e .x{background:#fa7faa;color:#150f23}
+
+.f .app{background:#e8ebe6;color:#0e0f0c}.f nav{background:#163300;color:#c5edab}.f nav b{color:#9fe870}.f nav .on{background:#9fe870;color:#0e0f0c;border-radius:99px}
+.f .hero{background:#9fe870}.f h3{font-size:38px;font-weight:900;letter-spacing:-2px}.f button{background:#0e0f0c;color:#9fe870}.f .card{background:#fff;border-radius:22px}.f strong{font-size:44px;font-weight:900;letter-spacing:-2px}.f .kpis .card:nth-child(1){background:#ffd11a}.f .kpis .card:nth-child(2){background:#163300;color:#9fe870}.f .kpis .card:nth-child(3){background:#d03238;color:#fff}.f .kpis .card:nth-child(4){background:#38c8ff}
+.f .bars i{background:#163300;border-radius:99px}.f .track{stroke:#e2f6d5}.f .arc{stroke:#2ead4b}.f text{fill:#0e0f0c}.f td{border-color:#e8ebe6}.f .p{background:#9fe870;color:#163300}.f .x{background:#d03238;color:#fff}
+.c .app,.c .hero,.c .card,.c button,.c nav span,.c em,.c .bars i{border-radius:0}.c .app{background:#e6e8e6;color:#14171a}.c nav{background:#1b1e21;color:#aab0b3}.c nav b{color:#ff6a1a}.c nav .on{color:#fff;background:#2c3034;box-shadow:inset 4px 0 #ff6a1a}
+.c h3,.c h4{text-transform:uppercase;letter-spacing:.03em}.c h3{font-size:22px}.c .hero{padding:6px 0}.c button{background:#ff6a1a;color:#111}.c .card{background:#fff;border:1px solid #c5c9c6}.c .card:hover{translate:none}.c small{text-transform:uppercase;color:#4f565a}.c strong{font-family:'IBM Plex Mono',Consolas,monospace}
+.c .bars i{background:#14171a}.c .track{stroke:#d5d8d5}.c .arc{stroke:#ff6a1a;stroke-linecap:butt}.c text{fill:#14171a}.c td{border-color:#c5c9c6}.c .p{background:#1b1e21;color:#c9f2a8}.c .x{background:#c8102e;color:#fff}</style>
+<p style="max-width:900px;margin:0 auto 20px;font-size:13px">Preview with made-up numbers. Charts animate on load (reload to replay); hover over cards and menu items.</p>
+<section class="c" style="font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif">
+  <h2>Current: Instrument panel</h2><p class="note">What the app uses now: graphite, one orange, pale green readout, square corners.</p>
+  <div class="app">
+    <nav><b>NAWI TestLab</b><span class="on">Dashboard</span><span>Reports</span><span>New report</span><span>Settings</span></nav>
+    <main>
+      <div class="hero"><div><h3>Dashboard</h3><p>3 reports open, 1 awaiting approval</p></div><button>New report</button></div>
+      <div class="kpis"><div class="card" style="--i:0"><small>Open</small><strong>3</strong></div><div class="card" style="--i:1"><small>Passed</small><strong>12</strong></div><div class="card" style="--i:2"><small>Failed</small><strong>2</strong></div><div class="card" style="--i:3"><small>Awaiting approval</small><strong>1</strong></div></div>
+      <div class="charts">
+        <div class="card"><h4>Reports per month</h4><div class="bars"><i style="height:35%;--i:0"></i><i style="height:55%;--i:1"></i><i style="height:40%;--i:2"></i><i style="height:70%;--i:3"></i><i style="height:62%;--i:4"></i><i style="height:90%;--i:5"></i></div></div>
+        <div class="card"><h4>Pass rate</h4><svg viewBox="0 0 42 42" role="img" aria-label="86 percent passed"><circle class="track" cx="21" cy="21" r="15.9"/><circle class="arc" cx="21" cy="21" r="15.9"/><text x="21" y="23.5">86%</text></svg></div>
+      </div>
+      <div class="card table"><h4>Recent reports</h4><table>
+        <tr><td>TR-0004</td><td>Platform scale 30 kg</td><td><em class="p">Pass</em></td></tr>
+        <tr><td>TR-0003</td><td>Counting scale 6 kg</td><td><em class="p">Pass</em></td></tr>
+        <tr><td>TR-0002</td><td>Crane scale 500 kg</td><td><em class="x">Fail</em></td></tr></table></div>
+    </main>
+  </div>
+</section><section class="d" style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+  <h2>D: Stripe style</h2><p class="note">Flowing colour banner, white floating cards, indigo pill buttons.</p>
+  <div class="app">
+    <nav><b>NAWI TestLab</b><span class="on">Dashboard</span><span>Reports</span><span>New report</span><span>Settings</span></nav>
+    <main>
+      <div class="hero"><div><h3>Dashboard</h3><p>3 reports open, 1 awaiting approval</p></div><button>New report</button></div>
+      <div class="kpis"><div class="card" style="--i:0"><small>Open</small><strong>3</strong></div><div class="card" style="--i:1"><small>Passed</small><strong>12</strong></div><div class="card" style="--i:2"><small>Failed</small><strong>2</strong></div><div class="card" style="--i:3"><small>Awaiting approval</small><strong>1</strong></div></div>
+      <div class="charts">
+        <div class="card"><h4>Reports per month</h4><div class="bars"><i style="height:35%;--i:0"></i><i style="height:55%;--i:1"></i><i style="height:40%;--i:2"></i><i style="height:70%;--i:3"></i><i style="height:62%;--i:4"></i><i style="height:90%;--i:5"></i></div></div>
+        <div class="card"><h4>Pass rate</h4><svg viewBox="0 0 42 42" role="img" aria-label="86 percent passed"><circle class="track" cx="21" cy="21" r="15.9"/><circle class="arc" cx="21" cy="21" r="15.9"/><text x="21" y="23.5">86%</text></svg></div>
+      </div>
+      <div class="card table"><h4>Recent reports</h4><table>
+        <tr><td>TR-0004</td><td>Platform scale 30 kg</td><td><em class="p">Pass</em></td></tr>
+        <tr><td>TR-0003</td><td>Counting scale 6 kg</td><td><em class="p">Pass</em></td></tr>
+        <tr><td>TR-0002</td><td>Crane scale 500 kg</td><td><em class="x">Fail</em></td></tr></table></div>
+    </main>
+  </div>
+</section>
+<section class="e" style="font-family:Rubik,'Segoe UI',system-ui,sans-serif">
+  <h2>E: Sentry style</h2><p class="note">Deep purple night, lime and pink, glowing charts.</p>
+  <div class="app">
+    <nav><b>NAWI TestLab</b><span class="on">Dashboard</span><span>Reports</span><span>New report</span><span>Settings</span></nav>
+    <main>
+      <div class="hero"><div><h3>Dashboard</h3><p>3 reports open, 1 awaiting approval</p></div><button>New report</button></div>
+      <div class="kpis"><div class="card" style="--i:0"><small>Open</small><strong>3</strong></div><div class="card" style="--i:1"><small>Passed</small><strong>12</strong></div><div class="card" style="--i:2"><small>Failed</small><strong>2</strong></div><div class="card" style="--i:3"><small>Awaiting approval</small><strong>1</strong></div></div>
+      <div class="charts">
+        <div class="card"><h4>Reports per month</h4><div class="bars"><i style="height:35%;--i:0"></i><i style="height:55%;--i:1"></i><i style="height:40%;--i:2"></i><i style="height:70%;--i:3"></i><i style="height:62%;--i:4"></i><i style="height:90%;--i:5"></i></div></div>
+        <div class="card"><h4>Pass rate</h4><svg viewBox="0 0 42 42" role="img" aria-label="86 percent passed"><circle class="track" cx="21" cy="21" r="15.9"/><circle class="arc" cx="21" cy="21" r="15.9"/><text x="21" y="23.5">86%</text></svg></div>
+      </div>
+      <div class="card table"><h4>Recent reports</h4><table>
+        <tr><td>TR-0004</td><td>Platform scale 30 kg</td><td><em class="p">Pass</em></td></tr>
+        <tr><td>TR-0003</td><td>Counting scale 6 kg</td><td><em class="p">Pass</em></td></tr>
+        <tr><td>TR-0002</td><td>Crane scale 500 kg</td><td><em class="x">Fail</em></td></tr></table></div>
+    </main>
+  </div>
+</section>
+<section class="f" style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+  <h2>F: Wise style</h2><p class="note">Bright lime, very heavy type, big rounded blocks.</p>
+  <div class="app">
+    <nav><b>NAWI TestLab</b><span class="on">Dashboard</span><span>Reports</span><span>New report</span><span>Settings</span></nav>
+    <main>
+      <div class="hero"><div><h3>Dashboard</h3><p>3 reports open, 1 awaiting approval</p></div><button>New report</button></div>
+      <div class="kpis"><div class="card" style="--i:0"><small>Open</small><strong>3</strong></div><div class="card" style="--i:1"><small>Passed</small><strong>12</strong></div><div class="card" style="--i:2"><small>Failed</small><strong>2</strong></div><div class="card" style="--i:3"><small>Awaiting approval</small><strong>1</strong></div></div>
+      <div class="charts">
+        <div class="card"><h4>Reports per month</h4><div class="bars"><i style="height:35%;--i:0"></i><i style="height:55%;--i:1"></i><i style="height:40%;--i:2"></i><i style="height:70%;--i:3"></i><i style="height:62%;--i:4"></i><i style="height:90%;--i:5"></i></div></div>
+        <div class="card"><h4>Pass rate</h4><svg viewBox="0 0 42 42" role="img" aria-label="86 percent passed"><circle class="track" cx="21" cy="21" r="15.9"/><circle class="arc" cx="21" cy="21" r="15.9"/><text x="21" y="23.5">86%</text></svg></div>
+      </div>
+      <div class="card table"><h4>Recent reports</h4><table>
+        <tr><td>TR-0004</td><td>Platform scale 30 kg</td><td><em class="p">Pass</em></td></tr>
+        <tr><td>TR-0003</td><td>Counting scale 6 kg</td><td><em class="p">Pass</em></td></tr>
+        <tr><td>TR-0002</td><td>Crane scale 500 kg</td><td><em class="x">Fail</em></td></tr></table></div>
+    </main>
+  </div>
+</section>
