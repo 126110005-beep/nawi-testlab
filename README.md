@@ -1,8 +1,34 @@
-# NAWI TestLab — OIML R-76 Test Report Generator
+# NAWI TestLab
 
-Test report generation for non-automatic weighing instruments (SIH problem statement 26035,
-Department of Consumer Affairs). Data entry → MPE and error calculation → pass/fail per clause →
-signed A4 report (PDF, Word, Excel) → searchable repository.
+**Turns weighing-scale test readings into a finished compliance report, checked against the international standard OIML R 76.**
+
+[Open the live site](https://nawi-testlab.vercel.app) (the reports need an approved account)
+
+![Sign-in page with a 3D weighing scale](docs/images/sign-in.png)
+
+A laboratory that approves a weighing scale has to run a long list of tests, work out the allowed error
+at each load, and write it all up. NAWI TestLab takes the readings, does the arithmetic, marks each
+clause pass or fail, and produces a signed A4 report in PDF, Word or Excel. It was built for Smart India
+Hackathon problem statement 26035 (Department of Consumer Affairs).
+
+## Highlights
+
+- **Calculation engine:** pure TypeScript functions for error limits, repeatability, eccentric loading,
+  creep, temperature and more, covered by 131 unit tests.
+- **Rules live in the database:** roles, approval locks, report numbers and the audit log are enforced by
+  Postgres row-level security and triggers, so going around the screen does not get around the rules.
+- **Reports that stay fixed:** a submitted report keeps a copy of the instrument, laboratory and limits used.
+  A QR code on it opens a page that confirms it is genuine.
+- **Its own look:** the interface is styled like the bench instrument it reports on.
+
+**Built with** Next.js 15, React 19, TypeScript, Supabase (Postgres, Auth, Storage), Tailwind CSS, Three.js and Vitest.
+
+<details>
+<summary>See page 1 of a report (sample data)</summary>
+
+![First page of a sample test report](docs/images/report.png)
+
+</details>
 
 ## Installing a copy for a laboratory
 
@@ -118,7 +144,7 @@ Have a metrology officer check these rules against the current edition of R 76 b
 ## Tests
 
 ```powershell
-npm test          # 128 unit tests: MPE boundaries, worked example, creep, repeatability, temperature
+npm test          # 131 unit tests: MPE boundaries, worked example, creep, repeatability, temperature
 npm run test:rls  # 9 access-rule checks (staging project with sample data only)
 ```
 
